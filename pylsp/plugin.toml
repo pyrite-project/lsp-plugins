@@ -1,0 +1,15 @@
+manifest_version = 2
+id = "pylsp"
+name = "Python LSP (pylsp)"
+version = "1.1.0"
+type = "service"
+protocol_version = 1
+author = "Pyrite Project"
+description = "将 LSP 指向 pylsp"
+activation_events = ["onStartup"]
+permissions = [
+    "settings.read",
+    "settings.write",
+    "data.write",
+]
+platforms = ["windows", "macos", "linux", "android"]

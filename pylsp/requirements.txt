@@ -1,0 +1,7 @@
+# pylsp 及进程内 WebSocket 服务随插件分发（纯 Python，全平台可用）。
+# [all]：pyflakes / pycodestyle / pydocstyle / mccabe 诊断，black / yapf /
+#        autopep8 格式化与 rope 重构，均在进程内调用。
+# [websockets]：进程内 WebSocket 服务所需，不在 [all] 中，需显式声明。
+python-lsp-server[all,websockets]
+# 导入排序（Organize Imports code action）。
+python-lsp-isort
