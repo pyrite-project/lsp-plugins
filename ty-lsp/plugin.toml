@@ -1,0 +1,34 @@
+manifest_version = 2
+id = "ty-lsp"
+name = "ty Language Server"
+version = "1.0.0"
+type = "service"
+protocol_version = 1
+author = "Pyrite Project"
+description = "将 LSP 指向 ty"
+activation_events = ["onStartup"]
+permissions = [
+    "settings.read",
+    "settings.write",
+    "file.read",
+    "data.write",
+    "ui.notify",
+]
+platforms = ["windows", "macos", "linux"]
+
+[[contributes.configuration]]
+id = "ty-lsp.executable"
+title = "ty 可执行文件路径"
+type = "string"
+default = ""
+order = 0
+description = "留空使用插件内置ty 或 自动查找"
+
+[[contributes.configuration]]
+id = "ty-lsp.diagnostic-mode"
+title = "诊断范围"
+type = "string"
+default = "workspace"
+enum = ["workspace", "open-files-only"]
+order = 1
+description = "workspace 报告整个工作区的诊断，open-files-only 只报告已打开的文件"

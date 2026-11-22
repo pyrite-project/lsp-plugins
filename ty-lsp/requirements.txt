@@ -1,0 +1,4 @@
+# ty 以 py3-none-<platform> 轮子发布自包含二进制，随插件分发。
+# 上游没有 Android 构建，因此插件不支持 Android。
+pyrite-sdk
+ty
