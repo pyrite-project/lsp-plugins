@@ -1,0 +1,34 @@
+manifest_version = 2
+id = "zuban-lsp"
+name = "Zuban Language Server"
+version = "1.0.0"
+type = "service"
+protocol_version = 1
+author = "Pyrite Project"
+description = "将 LSP 指向 Zuban"
+activation_events = ["onStartup"]
+permissions = [
+    "settings.read",
+    "settings.write",
+    "file.read",
+    "data.write",
+    "ui.notify",
+]
+platforms = ["windows", "macos", "linux"]
+
+[[contributes.configuration]]
+id = "zuban-lsp.executable"
+title = "Zuban 可执行文件路径"
+type = "string"
+default = ""
+order = 0
+description = "留空使用插件内置 Zuban 或 自动查找"
+
+[[contributes.configuration]]
+id = "zuban-lsp.diagnostic-mode"
+title = "诊断范围"
+type = "string"
+default = "workspace"
+enum = ["workspace", "open-files-only"]
+order = 1
+description = "workspace 分析整个工作区（导入 stubs 时需要），open-files-only 只分析已打开的文件"
